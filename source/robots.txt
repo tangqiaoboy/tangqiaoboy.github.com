@@ -1,0 +1,13 @@
+# https://blog.devtang.com/terms/
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+# Hosted browser. Enforce this restriction separately at the HTTP layer.
+User-agent: Claude-Agent
+Disallow: /

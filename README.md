@@ -32,6 +32,23 @@ npm install hexo-generator-json-content
 npm install hexo-generator-feed --save
 ```
 
+## 在 Cloudflare 拦截 Anthropic 的访问
+
+Hexo 会发布[使用条款](source/terms/index.md)和 [robots.txt](source/robots.txt)。要在服务器端拦截带有下列标识的请求，还需在 Cloudflare 为 `devtang.com` 单独[创建 WAF 自定义规则](https://developers.cloudflare.com/waf/custom-rules/create-dashboard/)。在表达式编辑器中填入以下条件，动作选 `Block`。
+
+```text
+(http.host in {"blog.devtang.com" "www.devtang.com"}
+ and http.request.uri.path ne "/robots.txt"
+ and (
+   lower(http.user_agent) contains "claudebot"
+   or lower(http.user_agent) contains "claude-searchbot"
+   or lower(http.user_agent) contains "claude-user"
+   or lower(http.user_agent) contains "claude-agent"
+ ))
+```
+
+规则保留了对 `/robots.txt` 的访问，方便爬虫读取禁令。它只覆盖上述域名，不覆盖 `pages.dev`，也无法识别未在 User-Agent 中声明身份的客户端。
+
 ## 一些 Note
 
 有些时候文章中出现一些奇怪字符会造成发布失败，可以用 detect_code.cpp 来检查。

@@ -53,6 +53,8 @@ profile_icons:
   search: 'fas fa-search'
 # Additional profile links
 profile_links:
+  - name: 使用条款
+    url: /terms/
   # - name: GOOGLE
   #   url: //www.google.com
   #   icon: 'fab fa-google'
@@ -177,8 +179,7 @@ favicon: /assets/favicon.ico
 # Post copyright
 copyright:
   enable: true
-  # https://creativecommons.org/
-  license: '本文采用<a rel="license" href="http://creativecommons.org/licenses/by-nc/4.0/">知识共享署名-非商业性使用 4.0 国际许可协议</a>进行许可'
+  license: '禁止 Anthropic 及其旗下产品（含 Claude）访问本站或使用本站内容。既有授权不受影响。详见<a href="/terms/">网站访问与内容使用条款</a>。'
 # Website Approve
 website_approve:
   enable: false
